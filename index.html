@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+
+<meta charset="UTF-8">
+<title>ماشین حساب</title>
+<link rel="stylesheet" href="sty.css">
+
+    
+</head>
+<body>
+
+<div class="calc">
+    <div id="screen" class="screen"></div>
+
+    <div class="btns">
+        <button onclick="clearScreen()">C</button>
+        <button onclick="del()">del</button>
+        <button onclick="add('%')">%</button>
+        <button class="op" onclick="add('/')">/</button>
+
+        <button onclick="add('7')">7</button>
+        <button onclick="add('8')">8</button>
+        <button onclick="add('9')">9</button>
+        <button class="op" onclick="add('*')">*</button>
+
+        <button onclick="add('4')">4</button>
+        <button onclick="add('5')">5</button>
+        <button onclick="add('6')">6</button>
+        <button class="op" onclick="add('-')">-</button>
+
+        <button onclick="add('1')">1</button>
+        <button onclick="add('2')">2</button>
+        <button onclick="add('3')">3</button>
+        <button class="op" onclick="add('+')">+</button>
+
+        <button onclick="add('0')">0</button>
+        <button onclick="add('.')">.</button>
+        <button class="op" style="grid-column: span 2;" onclick="calc()">=</button>
+    </div>
+</div>
+
+<script>
+    const screen = document.getElementById("screen");
+
+    function add(val){
+        screen.innerHTML += val;
+    }
+
+    function clearScreen(){
+        screen.innerHTML = "";
+    }
+
+    function del(){
+        screen.innerHTML = screen.innerHTML.slice(0,-1);
+    }
+
+    function calc(){
+        try{
+            screen.innerHTML = eval(screen.innerHTML);
+        }catch{
+            screen.innerHTML = "Error";
+        }
+    }
+</script>
+
+</body>
+</html>
